@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repo
         uses: actions/checkout@v7
@@ -40,7 +40,7 @@ jobs:
       - name: Generate data + sprites
         run: php tools/process.php
 
-      - uses: ./.github/actions/setup-toolchain
+      - uses: Vusys/legacy-ios-actions/setup@v1
 
       - name: Build & package
         id: build
