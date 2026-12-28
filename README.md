@@ -48,7 +48,7 @@ Creatures Inc. — see [`LICENSE`](LICENSE).
 
 **In CI, without a device:** GitHub Actions cross-compiles against a
 Linux-hosted clang and a fetched iOS 6.1 SDK (see
-`.github/actions/setup-toolchain/`) and packages a fakesigned `.ipa`:
+[legacy-ios-actions](https://github.com/Vusys/legacy-ios-actions)) and packages a fakesigned `.ipa`:
 
 ```bash
 php tools/fetch.php && php tools/process.php

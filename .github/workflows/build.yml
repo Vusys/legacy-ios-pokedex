@@ -2,7 +2,7 @@ name: Build
 
 # CI build: fetches/refreshes PokeAPI data (cached across runs), generates
 # src/data + src/sprites, cross-compiles against a fetched iOS 6.1 SDK (see
-# .github/actions/setup-toolchain), and uploads the resulting .ipa as a
+# Vusys/legacy-ios-actions), and uploads the resulting .ipa as a
 # build artifact on every push/PR. For tagged releases, see release.yml.
 
 on:
@@ -13,7 +13,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repo
         uses: actions/checkout@v7
@@ -41,7 +41,7 @@ jobs:
       - name: Generate data + sprites
         run: php tools/process.php
 
-      - uses: ./.github/actions/setup-toolchain
+      - uses: Vusys/legacy-ios-actions/setup@v1
 
       - name: Build & package
         run: ./scripts/ci-build.sh
